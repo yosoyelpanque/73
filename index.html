@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario Pro v7.3 - Gestión de Activos</title>
+    
+    <meta name="theme-color" content="#6366f1"/>
+
+    <link rel="manifest" href="manifest.webmanifest">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="text-gray-800">
+
+    <div id="inventory-tab" class="tab-content">
+        <div class="flex flex-wrap gap-2 mb-4">
+            <button id="ubicado-btn" class="py-2 px-4 rounded-lg text-white bg-green-500 hover:bg-green-600"><i class="fa-solid fa-check mr-2"></i>Ubicar</button>
+            
+            <button id="desubicar-btn" class="py-2 px-4 rounded-lg text-white bg-red-500 hover:bg-red-600"><i class="fa-solid fa-undo mr-2"></i>Desubicar</button>
+            <button id="re-etiquetar-btn" class="py-2 px-4 rounded-lg text-white bg-yellow-500 hover:bg-yellow-600"><i class="fa-solid fa-tag mr-2"></i>Re-etiquetar</button>
+            <button id="add-note-btn" class="py-2 px-4 rounded-lg text-white bg-blue-500 hover:bg-blue-600"><i class="fa-solid fa-pencil mr-2"></i>Nota</button>
+            <button id="qr-scan-btn" class="py-2 px-4 rounded-lg btn-gradient"><i class="fa-solid fa-qrcode mr-2"></i>Escanear QR</button>
+            <button id="clear-search-btn" class="py-2 px-4 rounded-lg text-gray-700 bg-gray-200 hover:bg-gray-300"><i class="fa-solid fa-xmark mr-2"></i>Limpiar</button>
+        </div>
+        </div>
+    
+    <div id="photo-preview-popover" class="hidden fixed p-1 bg-white border border-gray-300 shadow-lg rounded-md z-[2000]">
+        <img id="photo-preview-img" src="" class="max-w-xs max-h-48 object-contain">
+    </div>
+    <script src="app.js" defer></script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registrado con éxito, alcance: ', registration.scope);
+                    })
+                    .catch(err => {
+                        console.log('Fallo en el registro del ServiceWorker: ', err);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
